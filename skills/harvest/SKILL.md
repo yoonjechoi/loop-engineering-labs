@@ -1,6 +1,6 @@
 ---
 name: harvest
-description: "워크숍 실습 PART 2: 수강생의 실제 세션 기록에서 반복 업무를 캐낸다(harvest·mine). 입력과 산출물을 쌍으로 모아 train/heldout으로 나눈다. 명령은 전부 Claude가 실행하고, 수강생은 대화로 후보를 고른다. 결과는 ~/loop-workshop/my-task.md. Triggers: /harvest, 하베스트, 반복 업무 캐기, 워크숍 실습 2"
+description: "워크숍 실습 PART 2: 수강생의 실제 세션 기록에서 반복 업무를 캐낸다(harvest·mine). 입력과 산출물을 쌍으로 모아 train/heldout으로 나눈다. 명령은 전부 Claude가 실행하고, 수강생은 대화로 후보를 고른다. 결과는 ~/loop-workshop/ 아래 업무별 폴더의 my-task.md. Triggers: /harvest, 하베스트, 반복 업무 캐기, 워크숍 실습 2"
 ---
 
 # 워크숍 실습: 내 기록에서 반복을 캔다
@@ -24,6 +24,12 @@ description: "워크숍 실습 PART 2: 수강생의 실제 세션 기록에서 �
 
 이 스킬 폴더에 `sleep_harvest.py`가 있는지 확인한다. 실행 환경의 Python 명령이
 `python3`인지 `python`인지도 이때 정한다.
+
+**업무 폴더를 정한다.** 업무마다 `~/loop-workshop/<업무-이름>/`을 따로 쓴다. 이름은 영문 kebab-case다(`weekly-report` 같은 것).
+인자로 받았으면 그 이름을 쓰고, 아니면 묻는다. 아직 어느 업무일지 모르면 STEP 2에서 고른 직후에 정한다.
+- 없는 폴더면 만든다. 이 실습이 만드는 파일은 전부 이 폴더 안에 둔다.
+- 이미 있는 폴더면 덮어쓰지 않고 이어서 할지 묻는다. 이어서 하면 있는 `my-task.md`를 읽고 거기에 보탠다.
+  아니면 다른 이름을 정한다.
 
 ## STEP 1: harvest 실행 (2분)
 
@@ -116,7 +122,7 @@ AI 도구 밖에서 하는 반복 업무(메일, 보고서, 회의록)를 말해
 
 ## STEP 5: 기록하고 마친다 (1분)
 
-`~/loop-workshop/my-task.md`를 만든다:
+`~/loop-workshop/<업무-이름>/my-task.md`를 만든다(이어서 하면 있는 파일에 보탠다):
 
 ```markdown
 # 내 반복 업무

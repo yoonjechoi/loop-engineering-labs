@@ -10,7 +10,7 @@ description: "워크숍 실습 PART 4: seed.yaml을 판정 기준 삼아 작업�
 보편 루프의 다섯 노드(RUN→JUDGE→TRACE→EDIT→GATE)를 수강생의 실제 업무에 단다.
 코드는 당신이 짜고, 수강생은 검수 지점과 기각 한 번을 확인한다.
 
-깎는 대상은 **스킬 한 벌**(`~/loop-workshop/skill/SKILL.md`)이다. 오늘 수강생이 들고 나가는 것도
+깎는 대상은 **스킬 한 벌**(`~/loop-workshop/<업무-이름>/skill/SKILL.md`)이다. 오늘 수강생이 들고 나가는 것도
 그 스킬이다. 지금까지 쓴 `/harvest`·`/checklist`가 그랬듯, 다음에 이 업무가 오면 이름을 불러 쓴다.
 
 일은 서브에이전트 둘이 나눠 한다.
@@ -22,7 +22,7 @@ description: "워크숍 실습 PART 4: seed.yaml을 판정 기준 삼아 작업�
 
 ## 진행 규칙 (반드시 지킬 것)
 
-- 작업 폴더는 `~/loop-workshop/`. 명령은 전부 당신이 실행한다.
+- 작업 폴더는 `~/loop-workshop/<업무-이름>/`. 명령은 전부 당신이 실행한다.
 - STEP이 끝날 때마다 멈추고 확인받는다.
 - 채점은 반드시 하네스 출력만 근거로 삼는다. 감으로 점수를 말하지 않는다.
 - **불변식 다섯**을 스스로 지킨다. 어기면 자기 코드를 다시 만든다.
@@ -37,11 +37,16 @@ description: "워크숍 실습 PART 4: seed.yaml을 판정 기준 삼아 작업�
 
 ## STEP 0: 재료 확인 (1분)
 
-`~/loop-workshop/seed.yaml`을 **먼저** 파싱해 읽는다. 판정 기준의 원천은 여기다.
+**업무 폴더를 고른다.** 인자로 업무 이름을 받았으면 `~/loop-workshop/<업무-이름>/`이다.
+없으면 `~/loop-workshop/*/my-task.md`를 찾아 하나뿐이면 그 폴더, 여럿이면 어느 업무인지 묻는다.
+하나도 없으면 `/harvest`를 안내하고 멈춘다.
+이 폴더에 이미 `tasks.json`·`skill/`·`runs/` 중 하나라도 있으면 덮어쓰지 않고 이어서 할지 묻는다. 아니면 멈춘다.
+
+`~/loop-workshop/<업무-이름>/seed.yaml`을 **먼저** 파싱해 읽는다. 판정 기준의 원천은 여기다.
 그 다음 `my-task.md`(train/heldout 쌍)와 `checklist.md`를 읽는다.
 checklist는 seed를 코드로 옮기기 좋게 정리한 사본이지 원천이 아니다.
 
-셋 중 하나라도 없으면 순서대로 `/harvest`, `/checklist`를 안내하고 멈춘다.
+셋 중 하나라도 없으면 그 업무 이름을 붙여 순서대로 `/harvest`, `/checklist`를 안내하고 멈춘다.
 seed.yaml이 파싱이 안 되면 그 자리에서 고친다. 이후 전부 이 파일을 코드로 읽는다.
 
 acceptance_criteria를 세 무더기로 가른다. 이 분류를 수강생에게 보여주고 확인받는다.
@@ -76,7 +81,7 @@ heldout의 `expected`는 당신이 채워야 하지만, **채운 뒤 다시 열�
 
 ### 2-1. 스킬 v1
 
-`~/loop-workshop/skill/SKILL.md`를 만든다. frontmatter(`name`, `description`)와 본문.
+`~/loop-workshop/<업무-이름>/skill/SKILL.md`를 만든다. frontmatter(`name`, `description`)와 본문.
 본문은 **이 업무를 어떻게 하는지**만 적는다.
 
 - 이름은 업무에서 딴다(`plan-to-excalidraw`, `incident-postmortem` 같은 것).

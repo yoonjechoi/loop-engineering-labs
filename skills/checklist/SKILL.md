@@ -21,7 +21,12 @@ description: "워크숍 실습 PART 3: Ouroboros 인터뷰(ooo interview)를 이
 
 ## STEP 0: 재료 확인 (30초)
 
-`~/loop-workshop/my-task.md`를 읽는다. 없으면 "먼저 `/harvest`를 진행해 주세요"라고 안내하고 멈춘다.
+**업무 폴더를 고른다.** 인자로 업무 이름을 받았으면 `~/loop-workshop/<업무-이름>/`이다.
+없으면 `~/loop-workshop/*/my-task.md`를 찾아 하나뿐이면 그 폴더, 여럿이면 어느 업무인지 묻는다.
+하나도 없으면 `/harvest`를 안내하고 멈춘다.
+이 폴더에 이미 `seed.yaml`이나 `checklist.md`가 있으면 덮어쓰지 않고 이어서 할지 묻는다. 아니면 멈춘다.
+
+`~/loop-workshop/<업무-이름>/my-task.md`를 읽는다. 없으면 "먼저 `/harvest`를 진행해 주세요"라고 안내하고 멈춘다.
 있으면 업무 한 줄과 train/heldout 사례 수를 요약해 보여주고 시작한다.
 
 **heldout으로 표시된 파일은 이 실습 내내 열지 않는다.** 열어서 규칙을 뽑으면 그 규칙은
@@ -75,7 +80,7 @@ goal은 이렇게 넣는다: **'{업무 한 줄} 산출물 스펙 확정'**.
 - 근거가 없는 질문이면 후보 답 두어 개를 만들어 고르게 한다.
 - 막힌 채 넘어가지 않게, 질문 하나가 끝날 때마다 다음 질문을 받는다.
 
-**Seed는 반드시 `~/loop-workshop/seed.yaml`로 남긴다.** MCP가 Seed를 반환만 하고 디스크에
+**Seed는 반드시 `~/loop-workshop/<업무-이름>/seed.yaml`로 남긴다.** MCP가 Seed를 반환만 하고 디스크에
 안 쓰는 경우가 있다. 마크다운이 아니라 YAML로 적는다. 다음 실습의 하네스가 이 파일을
 코드로 파싱해 채점 항목을 만들기 때문에, 사람이 읽는 문서가 아니라 기계가 읽는 명세여야 한다.
 
@@ -111,7 +116,7 @@ acceptance criteria입니다. 이게 우리 루프의 판정 기준입니다."
 
 남은 규칙으로 STEP 3-A와 **같은 YAML 구조**를 손으로 만든다: goal · constraints ·
 acceptance_criteria(각 항목에 `id: ac_1` 같은 id를 직접 붙인다).
-`~/loop-workshop/seed.yaml`로 저장하고 파싱되는지 확인한다. 경로도 구조도 3-A와 같아야
+`~/loop-workshop/<업무-이름>/seed.yaml`로 저장하고 파싱되는지 확인한다. 경로도 구조도 3-A와 같아야
 다음 실습이 두 경로를 구분하지 않는다.
 
 ## STEP 4: Seed → checklist.md 변환 (2분)
@@ -130,7 +135,7 @@ acceptance criteria를 checklist.md로 옮긴다. 변환 규칙:
 - ac에 `verify_command`가 있으면 그 명령을 규칙 옆에 그대로 적는다. 다음 실습이 판정 로직을
   새로 짜는 대신 이 명령을 쓴다.
 
-`~/loop-workshop/checklist.md`로 저장하고 맨 위에 Seed 경로를 적는다. 내용을 보여주고 확인받는다.
+`~/loop-workshop/<업무-이름>/checklist.md`로 저장하고 맨 위에 Seed 경로를 적는다. 내용을 보여주고 확인받는다.
 
 ## STEP 5: 체크리스트 시험 (2분)
 
